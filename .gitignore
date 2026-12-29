@@ -1,0 +1,14 @@
+# Only intentionally public sources belong here. Never force-add device exports.
+*
+!/.gitignore
+!/README.md
+!/CHANGELOG.md
+!/docs/
+!/docs/DEVLOG.md
+!/docs/windows-hotspot.md
+!/docs/phone-checks.md
+!/docs/field-notes.md
+!/examples/
+!/examples/hotspot.reference.yaml
+!/tools/
+!/tools/check_public.py

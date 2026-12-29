@@ -1,0 +1,29 @@
+# Field notes, NOT a complete config or subscription. Do not import directly.
+# Compare these settings in a separate client profile with your own UK uplink.
+# No endpoint, listener, credentials, DNS relay or host routes are supplied.
+mode: rule
+allow-lan: false
+ipv6: false
+tun:
+  enable: true
+  stack: gvisor
+  mtu: 1400
+  # These two settings relied on separate, host-specific forwarding and routing.
+  auto-route: false
+  auto-detect-interface: false
+  strict-route: false
+  dns-hijack:
+    - "any:53"
+    - "tcp://any:53"
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: redir-host
+  # Supply a trusted upstream reached via the intended uplink in your client.
+  # Do not make a resolver accessible to the public Internet.
+
+# Descriptive notes only. No runnable routing policy here.
+# The lab used a dedicated interface, HTTPS-based DNS via the UK uplink,
+# a hotspot-only DNS relay, and explicit safeguards against private destinations.
+# All other hotspot traffic used the same UK uplink including UDP.
+# Never use an unqualified global MATCH rule in a shared production profile.
